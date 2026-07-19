@@ -14,6 +14,15 @@
     {
       "matchUpdateTypes": ["major"],
       "labels": ["deps", "major"]
+    },
+    {
+      "matchPackageNames": ["next"],
+      "groupName": "next.js",
+      "automerge": false,
+      "labels": ["deps", "major"],
+      "description": [
+        "next is the framework itself, and any repo that pins it to a canary/preview build did so deliberately (see that repo's AGENTS.md). Never group it with routine deps, never automerge it, regardless of how Renovate classifies the version diff -- a same-minor prerelease-tag swap (e.g. 16.3.0-canary.89 -> 16.3.0-preview.6) reads as a routine patch to semver diffing but can silently move a repo off a specific pinned/tested build. Always its own PR, always a manual look."
+      ]
     }
   ]
 }
